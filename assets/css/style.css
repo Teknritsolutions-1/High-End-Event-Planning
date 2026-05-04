@@ -2367,6 +2367,7 @@ img {
 .sidebar-nav {
   display: grid;
   gap: 10px;
+  padding-bottom: var(--space-3);
 }
 
 .sidebar-link {
