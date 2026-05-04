@@ -39,7 +39,7 @@ body.rtl .hero-actions {
 }
 
 body.rtl .hero-saas-grid {
-  direction: rtl;
+  direction: ltr;
 }
 
 body.rtl .hero-saas-content {
@@ -51,27 +51,53 @@ body.rtl .hero-saas-content .hero-actions {
   justify-content: flex-end;
 }
 
-body.rtl .hero-saas-highlights {
+body.rtl .hero-trust-list {
   justify-content: flex-end;
 }
 
 body.rtl .hero-saas-visual {
   order: 1;
+  direction: rtl;
 }
 
-body.rtl .token-1 {
-  right: auto;
-  left: 24px;
+body.rtl .hero-trust-badge,
+body.rtl .hero-float-label,
+body.rtl .dashboard-live {
+  flex-direction: row-reverse;
 }
 
-body.rtl .token-2 {
+body.rtl .hero-float-card-top {
   left: auto;
-  right: 24px;
+  right: 0;
 }
 
-body.rtl .token-3 {
+body.rtl .hero-float-card-side {
   right: auto;
-  left: 24px;
+  left: -20px;
+}
+
+body.rtl .dashboard-shell {
+  direction: rtl;
+  text-align: right;
+}
+
+body.rtl .timeline-entry {
+  grid-template-columns: 1fr auto;
+}
+
+body.rtl .timeline-copy {
+  padding-left: 0;
+  padding-right: 20px;
+}
+
+body.rtl .timeline-copy::before {
+  left: auto;
+  right: 0;
+}
+
+body.rtl .timeline-copy::after {
+  left: auto;
+  right: 4px;
 }
 
 body.rtl .logo-track {
@@ -250,6 +276,24 @@ body.rtl .mood-overlay {
   justify-content: flex-start;
 }
 
+body.rtl .moodboard .section-head {
+  text-align: right;
+}
+
+body.rtl .moodboard-showcase {
+  direction: ltr;
+}
+
+body.rtl .moodboard-card-overlay,
+body.rtl .moodboard-copy {
+  direction: rtl;
+  text-align: right;
+}
+
+body.rtl .moodboard-card-top {
+  flex-direction: row-reverse;
+}
+
 body.rtl .analytics-header,
 body.rtl .analytics-card-head {
   flex-direction: row-reverse;
@@ -319,6 +363,10 @@ html[dir="rtl"] .feature-icon{
 }
 html[dir="rtl"] .moodboard{
   direction:rtl;
+}
+
+html[dir="rtl"] .moodboard-showcase{
+  direction:ltr;
 }
 html[dir="rtl"] .workflow-steps{
   flex-direction:row-reverse;
@@ -504,11 +552,29 @@ html[dir="rtl"] .contact-cta-content{
     justify-content: center;
   }
 
-  body.rtl .hero-saas-highlights {
+  body.rtl .hero-trust-list {
     justify-content: center;
   }
 
   body.rtl .hero-saas-visual {
     order: 2;
   }
+}
+
+/* ================= HOMEPAGE 2 HERO REFRESH ================= */
+
+body.rtl .hero-saas-grid {
+  direction: rtl;
+}
+
+body.rtl .hero-saas-content {
+  text-align: center;
+}
+
+body.rtl .hero-saas-content .hero-actions {
+  justify-content: center;
+}
+
+body.rtl .hero-saas-pill {
+  flex-direction: row-reverse;
 }

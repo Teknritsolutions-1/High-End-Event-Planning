@@ -291,35 +291,52 @@ testimonialDots.forEach((dot, idx) => {
     resetTestimonialAuto();
   });
 });
-// reveal (same style as homepage 1)
-const heroSaas = document.querySelector(".hero-saas");
+const moodboardSaveButtons = document.querySelectorAll(".moodboard-save");
 
-window.addEventListener("scroll", () => {
-  const rect = heroSaas.getBoundingClientRect();
-  if(rect.top < window.innerHeight - 100){
-    heroSaas.classList.add("show");
-  }
-});
+if (moodboardSaveButtons.length > 0) {
+  moodboardSaveButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const nextPressed = button.getAttribute("aria-pressed") !== "true";
+      const icon = button.querySelector("i");
 
-// parallax
-document.addEventListener("mousemove", (e)=>{
-  const x = (e.clientX / window.innerWidth - 0.5) * 15;
-  const y = (e.clientY / window.innerHeight - 0.5) * 15;
+      button.setAttribute("aria-pressed", nextPressed ? "true" : "false");
+      button.classList.toggle("is-active", nextPressed);
 
-  const card = document.querySelector(".dashboard-card");
-  if(card){
-    card.style.transform = `translate(${x}px, ${y}px)`;
-  }
-});
+      if (icon) {
+        icon.classList.toggle("fa-regular", !nextPressed);
+        icon.classList.toggle("fa-solid", nextPressed);
+      }
+    });
+  });
+}
 // reveal + progress animation
-const workflow = document.querySelector(".workflow");
+const bindRevealOnScroll = (selector) => {
+  const element = document.querySelector(selector);
+  if (!element) return null;
 
-window.addEventListener("scroll", () => {
-  const rect = workflow.getBoundingClientRect();
-  if(rect.top < window.innerHeight - 100){
-    workflow.classList.add("show");
-  }
-});
+  const revealElement = () => {
+    const rect = element.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 100) {
+      element.classList.add("show");
+    }
+  };
+
+  revealElement();
+  window.addEventListener("scroll", revealElement, { passive: true });
+
+  return element;
+};
+
+const bindScaleOnLoad = (selector, transformValue = "scale(1.1)") => {
+  const element = document.querySelector(selector);
+  if (!element) return;
+
+  window.addEventListener("load", () => {
+    element.style.transform = transformValue;
+  });
+};
+
+bindRevealOnScroll(".workflow");
 
 // step highlight animation
 const steps = document.querySelectorAll(".step");
@@ -333,49 +350,15 @@ function activateStep(){
   }
 }
 
-setInterval(activateStep, 1200);
+if (steps.length > 0) {
+  setInterval(activateStep, 1200);
+}
 
-// reveal animation (reuse pattern)
-const whySection = document.querySelector(".why-choose");
-
-window.addEventListener("scroll", () => {
-  const rect = whySection.getBoundingClientRect();
-  if(rect.top < window.innerHeight - 100){
-    whySection.classList.add("show");
-  }
-});
-// reveal animation
-const aboutHero = document.querySelector(".about-hero");
-
-window.addEventListener("scroll", () => {
-  const rect = aboutHero.getBoundingClientRect();
-  if(rect.top < window.innerHeight - 100){
-    aboutHero.classList.add("show");
-  }
-});
-
-// subtle zoom effect
-window.addEventListener("load",()=>{
-  document.querySelector(".about-hero-bg").style.transform = "scale(1.1)";
-});
-// reveal animation
-const brandStory = document.querySelector(".brand-story");
-
-window.addEventListener("scroll", () => {
-  const rect = brandStory.getBoundingClientRect();
-  if(rect.top < window.innerHeight - 100){
-    brandStory.classList.add("show");
-  }
-});
-// reveal animation
-const journeySection = document.querySelector(".journey");
-
-window.addEventListener("scroll", () => {
-  const rect = journeySection.getBoundingClientRect();
-  if(rect.top < window.innerHeight - 100){
-    journeySection.classList.add("show");
-  }
-});
+bindRevealOnScroll(".why-choose");
+bindRevealOnScroll(".about-hero");
+bindScaleOnLoad(".about-hero-bg");
+bindRevealOnScroll(".brand-story");
+bindRevealOnScroll(".journey");
 // counter animation
 const counters = document.querySelectorAll(".counter");
 
@@ -419,112 +402,56 @@ const runCounter = () => {
 // trigger on scroll
 const statsSection = document.querySelector(".stats");
 
-window.addEventListener("scroll", () => {
-  const rect = statsSection.getBoundingClientRect();
-  if(rect.top < window.innerHeight - 100){
-    runCounter();
-  }
-});
-// reveal animation
-const servicesHero = document.querySelector(".services-hero");
+if (statsSection && counters.length > 0) {
+  let hasRunCounter = false;
+  const handleStatsReveal = () => {
+    const rect = statsSection.getBoundingClientRect();
+    if (!hasRunCounter && rect.top < window.innerHeight - 100) {
+      hasRunCounter = true;
+      runCounter();
+    }
+  };
 
-window.addEventListener("scroll", () => {
-  const rect = servicesHero.getBoundingClientRect();
-  if(rect.top < window.innerHeight - 100){
-    servicesHero.classList.add("show");
-  }
-});
+  handleStatsReveal();
+  window.addEventListener("scroll", handleStatsReveal, { passive: true });
+}
+bindRevealOnScroll(".services-hero");
+bindScaleOnLoad(".services-hero-bg");
+bindRevealOnScroll(".service-detail");
+bindRevealOnScroll(".process");
+bindRevealOnScroll(".cta-service");
+bindScaleOnLoad(".cta-service-bg");
+bindRevealOnScroll(".pricing-hero");
+bindRevealOnScroll(".cta-final");
+bindRevealOnScroll(".contact-hero");
 
-// subtle zoom effect
-window.addEventListener("load",()=>{
-  document.querySelector(".services-hero-bg").style.transform = "scale(1.1)";
-});
-// reveal animation
-const serviceDetail = document.querySelector(".service-detail");
-
-window.addEventListener("scroll", () => {
-  const rect = serviceDetail.getBoundingClientRect();
-  if(rect.top < window.innerHeight - 100){
-    serviceDetail.classList.add("show");
-  }
-});
-// reveal animation
-const processSection = document.querySelector(".process");
-
-window.addEventListener("scroll", () => {
-  const rect = processSection.getBoundingClientRect();
-  if(rect.top < window.innerHeight - 100){
-    processSection.classList.add("show");
-  }
-});
-// reveal animation
-const ctaService = document.querySelector(".cta-service");
-
-window.addEventListener("scroll", () => {
-  const rect = ctaService.getBoundingClientRect();
-  if(rect.top < window.innerHeight - 100){
-    ctaService.classList.add("show");
-  }
-});
-
-// subtle zoom
-window.addEventListener("load",()=>{
-  document.querySelector(".cta-service-bg").style.transform = "scale(1.1)";
-});
-// reveal animation
-const pricingHero = document.querySelector(".pricing-hero");
-
-window.addEventListener("scroll", () => {
-  const rect = pricingHero.getBoundingClientRect();
-  if(rect.top < window.innerHeight - 100){
-    pricingHero.classList.add("show");
-  }
-});
-// reveal animation
-const ctaFinal = document.querySelector(".cta-final");
-
-window.addEventListener("scroll", () => {
-  const rect = ctaFinal.getBoundingClientRect();
-  if(rect.top < window.innerHeight - 100){
-    ctaFinal.classList.add("show");
-  }
-});
-// reveal animation
-const contactHero = document.querySelector(".contact-hero");
-
-window.addEventListener("scroll", () => {
-  const rect = contactHero.getBoundingClientRect();
-  if(rect.top < window.innerHeight - 100){
-    contactHero.classList.add("show");
-  }
-});
 // validation
-document.querySelector(".contact-form").addEventListener("submit", function(e){
-  e.preventDefault();
+const contactForm = document.querySelector(".contact-form");
 
-  let valid = true;
+if (contactForm) {
+  contactForm.addEventListener("submit", function(e){
+    e.preventDefault();
 
-  this.querySelectorAll("input, textarea, select").forEach(field=>{
-    const error = field.parentElement.querySelector(".error");
+    let valid = true;
 
-    if(!field.value){
-      error.style.display="block";
-      valid=false;
-    }else{
-      error.style.display="none";
+    this.querySelectorAll("input, textarea, select").forEach(field=>{
+      const error = field.parentElement.querySelector(".error");
+
+      if(!field.value){
+        if (error) {
+          error.style.display="block";
+        }
+        valid=false;
+      }else if (error) {
+        error.style.display="none";
+      }
+    });
+
+    if(valid){
+      alert("Form submitted successfully!");
+      this.reset();
     }
   });
+}
 
-  if(valid){
-    alert("Form submitted successfully!");
-    this.reset();
-  }
-});
-const contactCTA = document.querySelector(".contact-cta");
-
-window.addEventListener("scroll", () => {
-  const rect = contactCTA.getBoundingClientRect();
-  if(rect.top < window.innerHeight - 100){
-    contactCTA.classList.add("show");
-  }
-});
+bindRevealOnScroll(".contact-cta");
